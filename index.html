@@ -289,6 +289,30 @@ footer a{color:var(--band-muted)}
       <div class="projects">
 
         <article class="card feature">
+          <div class="badges"><span class="badge">New</span><span class="badge gold">Healthcare AI</span><span class="badge">LLM safety</span></div>
+          <h3>Clinical AI Platform</h3>
+          <div class="case">
+            <div><span class="k">Problem</span><p>An assistant that answers questions about a patient record must never present a wrong lab value, medication or visit count as fact.</p></div>
+            <div><span class="k">Approach</span><p>A router sends exact facts (labs, medications, visit counts) to SQL and narrative questions to RAG with citation, claim and premise checks; anything it cannot verify is declined. Plus a 12-month cost-risk model and guideline-based care-gap rules (ADA, CDC, USPSTF).</p></div>
+            <div><span class="k">Evaluation</span><p>Wrong answers shown as fact on fresh held-out question sets fell from <b>4/20 to 0/20</b>, with <b>0 unsafe routes</b> across 300 multi-patient runs. Risk model: <b>AUROC 0.908</b> vs. 0.855 for a prior-cost baseline, well calibrated (ECE 0.013), with a fairness test and SHAP reason codes. 124 unit tests.</p></div>
+          </div>
+          <div class="arch" aria-label="Clinical AI Platform architecture">
+            <div class="arch-row">
+              <div class="box">Question</div><span class="arrow">→</span>
+              <div class="box hl">Router<small>coverage checks</small></div><span class="arrow">→</span>
+              <div class="box">SQL<small>labs · meds · visits</small></div><span class="arrow">or</span>
+              <div class="box">RAG<small>claim + premise checks</small></div><span class="arrow">→</span>
+              <div class="box">Answer<small>cited, or declined</small></div>
+            </div>
+          </div>
+          <div class="tools"><span>Python</span><span>DuckDB</span><span>scikit-learn</span><span>SHAP</span><span>Ollama</span><span>Streamlit</span><span>pytest</span></div>
+          <p class="muted">Independent personal project on synthetic data (Synthea); no real patient data, and no employer data, code or systems.</p>
+          <div class="links">
+            <a href="https://github.com/Sailaja-ASB/clinical-ai-platform" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+        <article class="card feature">
           <div class="badges"><span class="badge">Featured</span><span class="badge gold">Agentic RAG</span></div>
           <h3>Local Agentic Copilot</h3>
           <div class="case">
@@ -394,6 +418,7 @@ footer a{color:var(--band-muted)}
     <div class="inner">
       <div class="sec-head"><span class="k">Open source</span><h2>Contributing to Hugging Face</h2><p class="muted">Pull requests to libraries used by ML practitioners worldwide.</p></div>
       <div class="prs">
+        <a class="pr" href="https://github.com/huggingface/sentence-transformers/pull/4573" target="_blank" rel="noopener"><span class="num">#4573</span><span class="repo">huggingface/sentence-transformers · Merged</span><p>Found and fixed an incorrect model-card score in <code>CrossEncoderRerankingEvaluator</code> for mixed sample formats; merged by the maintainer.</p></a>
         <a class="pr" href="https://github.com/huggingface/evaluate/pull/830" target="_blank" rel="noopener"><span class="num">#830</span><span class="repo">huggingface/evaluate · Open</span><p>Implemented the documented <code>zero_division</code> parameter for the R² metric.</p></a>
         <a class="pr" href="https://github.com/huggingface/datasets/pull/8794" target="_blank" rel="noopener"><span class="num">#8794</span><span class="repo">huggingface/datasets · Open</span><p>Fixed the JSON loader parsing plain strings in inferred JSON columns.</p></a>
         <a class="pr" href="https://github.com/huggingface/datasets/pull/8805" target="_blank" rel="noopener"><span class="num">#8805</span><span class="repo">huggingface/datasets · Open</span><p>Fixed a <code>SplitDict.copy()</code> crash on SplitInfo objects.</p></a>
